@@ -14,6 +14,7 @@ const jwt = require('jsonwebtoken');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+
 // Connect to MongoDB
 if (process.env.MONGODB_URI && process.env.MONGODB_URI !== 'YOUR_MONGODB_CONNECTION_STRING') {
   mongoose.connect(process.env.MONGODB_URI)
@@ -393,4 +394,8 @@ app.use((req, res) => {
 app.listen(PORT, () => {
   console.log(`[Apex Core] Backend Server is running at http://localhost:${PORT}`);
   console.log(`To stop the server, press CTRL+C`);
+});
+
+app.get('/ping', (req, res) => {
+  res.status(200).send('Awake');
 });
